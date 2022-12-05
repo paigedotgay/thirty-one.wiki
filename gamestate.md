@@ -1,8 +1,23 @@
-# `:awaiting`
+# Representing the Gamestate
+
+gamestate  
+```
+├── `:awaiting`  
+├── `:deck`  
+├── `:discard`  
+├── `:knocking-player`  
+└── `:players`  
+       ├── `:name`  
+       ├── `:hand`  
+       ├── `:hand-points`   
+       └── `:lives`  
+```
+
+## awaiting
 :awaiting is used to tell you what the game wants your input manager to respond with.  
 for each :awaiting category there are a few things you can reply with.  
 
-### `:draw-or-knock`
+### draw-or-knock
 *Note, these are not strings, they are Clojure keywords*
 |Keyword|Description
 |---|---|
@@ -10,30 +25,30 @@ for each :awaiting category there are a few things you can reply with.
 |`:draw-from-discard`|The current player (index 0 :players) draws a card from discard|
 |`:knock`|The current player (index 0 :players) knocks (this is unavailable if someone has already knocked|
 
-### `:discard`
+### discard
 reply with the index of the card the active player (index 0 :players) wishes to discard.
 
-### `:ready`
+### ready
 reply with anything, this is simply ensuring you have time to display information
 
 ---
 
-# `:deck`
+## deck
 The deck of undrawn cards
 
 ---
 
-# `:discard`
+## discard
 The most recently discarded card. Not a collection, as only the most recently retrieved card can ever be picked up.
 
 ---
 
-# `:knocking-player`
+## knocking-player
 If a player knocks they'll be here, otherwise nil.
 
 ---
 
-# `:players`
+## players
 Your players
 |sections|descriptions|
 |---|---|
