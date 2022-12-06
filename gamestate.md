@@ -3,14 +3,16 @@ these are the gamestate keys
 
 ## `:awaiting`
 ### type: `Keyword`  
-`:awaiting` is used to tell you what the game wants your input manager to respond with.  
+`:awaiting` is used to tell you what the game wants your input handler to respond with.  
 possible values are:
 - `:draw-or-knock`  
   - use `gs/draw-from-deck`, `gs/draw-from-discard`, or `gs/knock`  
 - `:discard`  
   - use `gs/discard`
-- `:next-turn`
+- `:start-turn`
   - this is simply allows for you to display information about who is going next, when done you can set `:awaiting` to `:draw-or-knock` for the next player
+- `:next-round`
+  - this is allows for you to display information about who won and lost the round, what the scores are, etc.
 
 ## `:deck`
 ### type: `PersistentVector` of `PersistentArrayMap`
