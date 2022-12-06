@@ -1,58 +1,36 @@
 # Representing the Gamestate
+these are the gamestate keys
 
-gamestate  
-```
-├── `:awaiting`  
-├── `:deck`  
-├── `:discard`  
-├── `:knocking-player`  
-└── `:players`  
-       ├── `:name`  
-       ├── `:hand`  
-       ├── `:hand-points`   
-       └── `:lives`  
-```
+## `:awaiting`
+### type: `Keyword`  
+`:awaiting` is used to tell you what the game wants your input manager to respond with.  
+possible values are:
+- `:draw-or-knock`  
+  - use `gs/draw-from-deck`, `gs/draw-from-discard`, or `gs/knock`  
+- `:discard`  
+  - use `gs/discard`
+- `:next-turn`
+  - this is simply allows for you to display information about who is going next, when done you can set `:awaiting` to `:draw-or-knock` for the next player
 
-## awaiting
-:awaiting is used to tell you what the game wants your input manager to respond with.  
-for each :awaiting category there are a few things you can reply with.  
-
-### draw-or-knock
-*Note, these are not strings, they are Clojure keywords*
-|Keyword|Description
+## `:deck`
+### type: `PersistentVector` of `PersistentArrayMap`
+The deck of undrawn cards.  
+Each card is a map with the following keys:
+|key|vals|
 |---|---|
-|`:draw-from-deck`|The current player (index 0 :players) draws a card from the deck|
-|`:draw-from-discard`|The current player (index 0 :players) draws a card from discard|
-|`:knock`|The current player (index 0 :players) knocks (this is unavailable if someone has already knocked|
+|`:face`|any number from 2-10, `:A`, `:J`, `:Q`, or `:K`|
+|`:suit`|`:hearts`, `:clubs`, `:diamonds` or `:spades`|
+|`:name`| a `String` representation of the card, `9♥` for example|
+|`:value`|point value of the card, `Long`|
 
-### discard
-reply with the index of the card the active player (index 0 :players) wishes to discard.
-
-### ready
-reply with anything, this is simply ensuring you have time to display information
-
----
-
-## deck
-The deck of undrawn cards
-
----
-
-## discard
+## `:discard`
+### type: `PersistentArrayMap`
 The most recently discarded card. Not a collection, as only the most recently retrieved card can ever be picked up.
 
----
-
-## knocking-player
+## `:knocking-player`
+### type: `PersistentArrayMap`
 If a player knocks they'll be here, otherwise nil.
 
----
-
-## players
+## `:players`
+### type: `PersistentVector` of `PersistentArrayMap`
 Your players
-|sections|descriptions|
-|---|---|
-|:name| Player name|
-|:hand| The cards the player is holding|
-|:hand-points|The value of the players hand|
-|:lives|Player is eliminated when lives hit 0|
