@@ -6,13 +6,13 @@ these are the gamestate keys
 `:awaiting` is used to tell you what the game wants your io-handler to respond with.  
 possible values are:
 - `:draw-or-knock`  
-  - | Index | Action |
+  - | Option Index | Action |
     |:---:|:---|
     |0|Draw from deck|
     |1|Draw from discard|
     |2|Knock (disabled if someone has already knocked)|
 - `:discard`  
-  - | Index | Action |
+  - | Option Index | Action |
     |:---:|:---|
     |0|Discard first card|
     |1|Discard second card|
