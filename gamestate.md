@@ -1,7 +1,8 @@
 # `:awaiting`
 ## type: `Keyword`  
 `:awaiting` is used to tell you what the game wants your io-handler to respond with.  
-possible values are:
+I've also listed what `get-actions` will return.  
+Possible values for `:awaiting` are:
 - `:draw-or-knock`  
   - | Option Index | Action |
     |:---:|:---|
@@ -16,8 +17,14 @@ possible values are:
     |2|Discard third card|
     |3|Discard fourth card|
 - `:start-turn`
+  - | Option Index | Action |
+    |:---:|:---|
+    |0|Continue|
   - this is simply allows for you to display information about who is going next, when done `(perform-action 0)` will continue. Optionally, allow your users to input anything here, but always use `(perform-action 0)`.
 - `:end-round`
+  - | Option Index | Action |
+    |:---:|:---|
+    |0|Continue|
   - this is allows for you to display information about who won and lost the round, what the scores are, etc, when done `(perform-action 0)` will continue. Optionally, allow your users to input anything here, but always use `(perform-action 0)`.
 
 # `:deck`
@@ -36,8 +43,8 @@ Each card is a map with the following keys:
 The most recently discarded card. Not a collection, as only the most recently retrieved card can ever be picked up.
 
 # `:knocking-player`
-## type: `PersistentArrayMap`
-If a player knocks they'll be here, otherwise nil.
+## type: `Long`
+If a player knocks this will correspond to their index, otherwise nil.
 
 # `:players`
 ## type: `PersistentVector` of `PersistentArrayMap`
