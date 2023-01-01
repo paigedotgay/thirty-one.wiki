@@ -1,8 +1,5 @@
-# Representing the Gamestate
-these are the gamestate keys
-
-## `:awaiting`
-### type: `Keyword`  
+# `:awaiting`
+## type: `Keyword`  
 `:awaiting` is used to tell you what the game wants your io-handler to respond with.  
 possible values are:
 - `:draw-or-knock`  
@@ -23,8 +20,8 @@ possible values are:
 - `:end-round`
   - this is allows for you to display information about who won and lost the round, what the scores are, etc, when done `(perform-action 0)` will continue. Optionally, allow your users to input anything here, but always use `(perform-action 0)`.
 
-## `:deck`
-### type: `PersistentVector` of `PersistentArrayMap`
+# `:deck`
+## type: `PersistentVector` of `PersistentArrayMap`
 The deck of undrawn cards.  
 Each card is a map with the following keys:
 |key|vals|
@@ -34,14 +31,14 @@ Each card is a map with the following keys:
 |`:name`| a `String` representation of the card, `9♥` for example|
 |`:value`|point value of the card, `Long`|
 
-## `:discard`
-### type: `PersistentArrayMap`
+# `:discard`
+## type: `PersistentArrayMap`
 The most recently discarded card. Not a collection, as only the most recently retrieved card can ever be picked up.
 
-## `:knocking-player`
-### type: `PersistentArrayMap`
+# `:knocking-player`
+## type: `PersistentArrayMap`
 If a player knocks they'll be here, otherwise nil.
 
-## `:players`
-### type: `PersistentVector` of `PersistentArrayMap`
+# `:players`
+## type: `PersistentVector` of `PersistentArrayMap`
 Your players
